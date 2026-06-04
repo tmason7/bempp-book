@@ -9,7 +9,7 @@ type of discretisations in actual computations.
 We recall Green's representation theorem for the solution $u$ of the PDE $-\Delta u-k^2u=f$ in a domain $\Omega\subset\mathbb{R}^3$.
 
 $$
-u_{\Omega} = \mathcal{V}u_{\Gamma} - \mathcal{K}u_\mathbf{n} +\mathcal{N}f.
+u_{\Omega} = \mathcal{V}u_\mathbf{n} - \mathcal{K}u_{\Gamma} +\mathcal{N}f.
 $$
 
 Here, $u_{\Omega}$ is the solution $u$ inside $\Omega$, $u_{\Gamma}$ is the
@@ -65,9 +65,9 @@ derivative exists in a strong classical sense. This is not artifical but
 involves problems in domains with corners or where the forcing term $f$ on the
 right-hand side is just a point load.
 
-## The trace spaces $H^{1/2}(\Omega)$ and $H^{-1/2}(\Omega)$
+## The trace spaces $H^{1/2}(\Gamma)$ and $H^{-1/2}(\Gamma)$
 
-We have not yet discussed the spaces associated with the term $\int_{\Gamma}u_{\Gamma}u_\mathbf{n}$ in {eq}`eq:squared_helmholtz`. The function $u_{\Gamma}$ is the restriction of $u_{\Omega}$ to $\Gamma$. It is possible to define a trace operator $\gamma_0$, which maps functions in $H^1(\Omega)$ to the values on the boundary. We define the space $H^{1/2}(\Omega)$ as the range of this operator, that is
+We have not yet discussed the spaces associated with the term $\int_{\Gamma}u_{\Gamma}u_\mathbf{n}$ in {eq}`eq:squared_helmholtz`. The function $u_{\Gamma}$ is the restriction of $u_{\Omega}$ to $\Gamma$. It is possible to define a trace operator $\gamma_0$, which maps functions in $H^1(\Omega)$ to the values on the boundary. We define the space $H^{1/2}(\Gamma)$ as the range of this operator, that is
 
 $$
 H^{1/2}(\Gamma) := \gamma_0(H^{1}(\Omega)).
@@ -79,7 +79,7 @@ $H^1(\Omega)$ are 1 times weakly differentiable. The exponent $1/2$ denotes a
 half-order loss of smoothness. There are different ways to define fractional
 Sobolev spaces. But this is a technical topic, which we will not cover in more
 detail here. For our purpose the only relevance is that the space
-$H^{1/2}(\Omega)$ contains the boundary values of solutions to the Helmholtz
+$H^{1/2}(\Gamma)$ contains the boundary values of solutions to the Helmholtz
 equation.
 
 The other important boundary space is the space $H^{-1/2}(\Gamma)$. The
@@ -101,27 +101,27 @@ $e_{\Omega} := \tilde{u_{\Omega}} - u_{\Omega}$. A typical measure here is the
 square integral of the function, giving us the definition
 
 $$
-\|u\|_{\Omega} := \left[\int_{\Omega}|u(x)|^2\ dx\right]^{1/2}.
+\|u\|_{\Omega} := \left[\int_{\Omega}|u(x)|^2\ \mathrm{d}V\right]^{1/2}.
 $$
 
 Closely associated with this norm is the definition of the $L^2(\Omega)$ inner product
 
 $$
-\langle u, v\rangle_{\Omega} := \int_{\Omega} u(x)\overline{v(x)}\ dx.
+\langle u, v\rangle_{\Omega} := \int_{\Omega} u(x)\overline{v(x)}\ \mathrm{d}V.
 $$
 
-From this it follows that $\|u\|_{\Omega}^2 = \left[\langle u, u \rangle_{\Omega}\right]^{1/2}$.
+From this it follows that $\|u\|_{\Omega}^2 = \langle u, u \rangle_{\Omega}$.
 
 Similarly, we define the $L^2(\Gamma)$ inner product over the boundary as
 
 $$
-\|u\|_{\Gamma} := \left[\int_{\Gamma}|u(x)|^2\ dx\right]^{1/2}.
+\|u\|_{\Gamma} := \left[\int_{\Gamma}|u(x)|^2\ \mathrm{d}S\right]^{1/2}.
 $$
 
 The related inner product definition is
 
 $$
-\langle u, v\rangle_{\Gamma} := \int_{\Gamma} u(x)\overline{v(x)}\ dx.
+\langle u, v\rangle_{\Gamma} := \int_{\Gamma} u(x)\overline{v(x)}\ \mathrm{d}S.
 $$
 
 Finally, we want to briefly talk about dual pairings. In
@@ -131,7 +131,7 @@ $\int_{\Omega}\overline{u_{\Omega}}f\ dV$. These look like the $L^2$ inner
 products that we just defined, and in terms of practical implementation we will
 treat them like this. Nevertheless, the definition is a bit more subtle. The
 function $u_{\Gamma}$ is the trace of $u_{\Omega}$. Hence $u_{\Gamma}\in
-H^{1/2}(\Omega)$. However, as stated above the normal derivative $u_n$ is in
+H^{1/2}(\Gamma)$. However, as stated above the normal derivative $u_n$ is in
 the space $H^{-1/2}(\Gamma)$. The question is whether this is well defined, and
 indeed it is. A dual pairing is a generalisation of $L^2$ inner products to
 situations when the functions are in these opposite spaces. Practically, for
@@ -143,7 +143,7 @@ $H^{1/2}(\Gamma)$ into the complex numbers. We say that a function $v\in
 H^{-1/2}(\Gamma)$ if the sesquilinear map
 
 $$
-\ell_v(u) :=\int_{\Gamma}v(x)\overline{u}(x)
+\ell_v(u) :=\int_{\Gamma}v(x)\overline{u}(x)\ \mathrm{d}S
 $$
 is well defined and bounded for $u\in H^{1/2}(\Gamma)$.
 
@@ -174,7 +174,7 @@ Remember that from the discussion in this section we have $u_{\Omega}\in H^1(\Om
 It follows that we require the potential operators to satisfy the following mapping properties:
 
 * $\mathcal{V}:\ H^{-1/2}(\Gamma)\rightarrow H^{1}(\Omega)$
-* $\mathcal{K}:\ H^{-1/2}(\Gamma)\rightarrow H^{1}(\Omega)$
+* $\mathcal{K}:\ H^{1/2}(\Gamma)\rightarrow H^{1}(\Omega)$
 * $\mathcal{N}:\ H^{-1}(\Omega)\rightarrow H^{1}(\Omega)$
 
 

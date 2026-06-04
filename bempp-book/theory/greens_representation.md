@@ -93,14 +93,18 @@ $$
 This is Green's representation theorem. Let us consider the three appearing terms in some more detail. The first term is called the **single-layer potential operator**. For a given function $\phi$ it is defined as
 
 $$
-[\mathcal{V}\phi](\mathbf{x}) = \int_{\Gamma}g(\mathbf{x}, \mathbf{y})\frac{\partial u}{\partial \mathbf{n}(\mathbf{y})}\,\mathrm{d}S(\mathbf{y}).
+[\mathcal{V}\phi](\mathbf{x}) = \int_{\Gamma}g(\mathbf{x}, \mathbf{y}) \phi(\mathbf{y}) \,\mathrm{d}S(\mathbf{y}).
 $$
+
+where $\phi(\mathbf{y})=\frac{\partial u}{\partial \mathbf{n}(\mathbf{y})}$
 
 The second term is called the **double-layer potential operator**. For a given function $\psi$ it is defined as
 
 $$
-[\mathcal{K}\psi](\mathbf{x}) = \int_{\Gamma} \frac{\partial g(\mathbf{x}, \mathbf{y})}{\partial \mathbf{n}(\mathbf{y})} u(\mathbf{y})\,\mathrm{d}S(\mathbf{y}).
+[\mathcal{K}\psi](\mathbf{x}) = \int_{\Gamma} \frac{\partial g(\mathbf{x}, \mathbf{y})}{\partial \mathbf{n}(\mathbf{y})} \psi(\mathbf{y})\,\mathrm{d}S(\mathbf{y}).
 $$
+
+where $\psi(\mathbf{y}) = u_\Gamma$ us the boundary data of u (or more precisely the trace of $u$)
 
 Finally, the third term is the **Newton potential operator**. For a given function $f$ it is defined as
 
@@ -114,4 +118,4 @@ $$
 u_{\Omega} = \mathcal{V}u_{\mathbf{n}} - \mathcal{K}u_\Gamma +\mathcal{N}f.
 $$
 
-Here, $u_{\Omega}$ is the function $u$ inside $\Omega$, $u_{\Gamma}$ denotes the boundary data of $u$ (or more precisely the trace of $u$), and $u_\mathbf{n}$ denotes the normal derivative of $u$ on the boundary $\Gamma$.
+Here, $u_{\Omega}$ is the function $u$ inside $\Omega$, $u_{\Gamma}$ denotes the trace of $u$, and $u_\mathbf{n}$ denotes the normal derivative of $u$ on the boundary $\Gamma$.
